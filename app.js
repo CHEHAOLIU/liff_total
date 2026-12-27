@@ -267,9 +267,10 @@ async function switchTab(tab) {
     }
 }
 
-// ========================
-// 顯示預算使用進度
-// ========================
+
+ // ========================
+ // 顯示預算使用進度
+ // ========================
 function renderProgress(data, budgetData) {
 
     const incomeContainer =
@@ -278,21 +279,69 @@ function renderProgress(data, budgetData) {
     const expenseContainer =
         document.getElementById("expense-progress");
 
-    //const monthContainer =
-    //    document.getElementById("progress-month");
-
     // 清空舊資料
     incomeContainer.innerHTML = "";
     expenseContainer.innerHTML = "";
 
-    // 顯示月份
-    //monthContainer.innerText = `統計月份：${data.month}`;
-
     // 取得預算與實際金額
     const budgets = budgetData.budgets || {};
     const actuals = data.actuals || {};
+    console.log("budgetData:", budgetData);
+    console.log("budgets:", budgets);
 
-    // 分別處理收入與支出
+    console.log("data:", data);
+    console.log("actuals:", actuals);
+
+    console.log("categories:", categories);
+
+    console.log(
+    "收入類別：",
+    categories.filter(c => c.type === "收入").map(c => c.categories)
+    );
+
+    console.log(
+        "支出類別：",
+        categories.filter(c => c.type === "支出").map(c => c.categories)
+    );
+
+    console.log("預算 key：", Object.keys(budgets));
+
+    console.log("實際收入明細：", actuals["收入"]);
+
+    console.log("實際支出明細：", actuals["支出"]);
+    // ========================
+    // 計算收入與支出總額
+    // ========================
+     ["收入", "支出"].forEach(type => {
+
+        const actualTotal = Object.values(
+            actuals[type] || {}
+        ).reduce((sum, value) => sum + Number(value || 0), 0);
+
+        const budgetTotal = categories
+            .filter(c => c.type === type)
+            .reduce((sum, c) => {
+                return sum + Number(budgets[c.categories] || 0);
+            }, 0);
+
+        const totalElement = document.getElementById(
+            type === "收入"
+                ? "income-total"
+                : "expense-total"
+        );
+
+        totalElement.textContent =
+            `${actualTotal.toLocaleString()} / ${budgetTotal.toLocaleString()}`;
+
+    });
+    console.log("type:", type);
+    console.log("actualTotal:", actualTotal);
+    console.log("budgetTotal:", budgetTotal);
+    console.log("totalElement:", totalElement);
+    console.log("顯示結果:", totalElement.textContent);
+    // ========================
+    // 分別處理收入與支出進度
+    // ========================
     ["收入", "支出"].forEach(type => {
 
         const container = type === "收入"
@@ -310,6 +359,11 @@ function renderProgress(data, budgetData) {
                 const actual = Number(
                     actuals[type]?.[category]
                 ) || 0;
+
+                // 預算與實際金額都是 0，就不顯示
+                if (budget === 0 && actual === 0) {
+                    return;
+                }
 
                 const percent = budget > 0
                     ? actual / budget * 100
@@ -351,8 +405,15 @@ function renderProgress(data, budgetData) {
             });
 
     });
+    console.log("收入畫面：",
+        document.getElementById("income-total").textContent
+    );
 
+    console.log("支出畫面：",
+        document.getElementById("expense-total").textContent
+);
 }
+
 
 // ========================
 // 載入預算使用狀況
@@ -386,9 +447,9 @@ async function loadBudgetProgress(month) {
         const progressData = await progressRes.json();
         const budgetData = await budgetRes.json();
         
-        console.log("目前選擇月份：", month);
-        console.log("後端回傳月份：", progressData.month);
-        console.log("後端回傳實際金額：", progressData.actuals);
+        //console.log("目前選擇月份：", month);
+        //console.log("後端回傳月份：", progressData.month);
+        //console.log("後端回傳實際金額：", progressData.actuals);
 
         if (!progressRes.ok) {
             throw new Error(progressData.error || "取得實際收支失敗");
