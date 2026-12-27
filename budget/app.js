@@ -286,29 +286,29 @@ function renderProgress(data, budgetData) {
     // 取得預算與實際金額
     const budgets = budgetData.budgets || {};
     const actuals = data.actuals || {};
-    console.log("budgetData:", budgetData);
-    console.log("budgets:", budgets);
+    //console.log("budgetData:", budgetData);
+    //console.log("budgets:", budgets);
 
-    console.log("data:", data);
-    console.log("actuals:", actuals);
+    //console.log("data:", data);
+    //console.log("actuals:", actuals);
 
-    console.log("categories:", categories);
+   // console.log("categories:", categories);
 
-    console.log(
-    "收入類別：",
-    categories.filter(c => c.type === "收入").map(c => c.categories)
-    );
+   // console.log(
+    //"收入類別：",
+   // categories.filter(c => c.type === "收入").map(c => c.categories)
+   // );
 
-    console.log(
-        "支出類別：",
-        categories.filter(c => c.type === "支出").map(c => c.categories)
-    );
+   // console.log(
+   //     "支出類別：",
+   //     categories.filter(c => c.type === "支出").map(c => c.categories)
+   // );
 
-    console.log("預算 key：", Object.keys(budgets));
+   // console.log("預算 key：", Object.keys(budgets));
 
-    console.log("實際收入明細：", actuals["收入"]);
+   // console.log("實際收入明細：", actuals["收入"]);
 
-    console.log("實際支出明細：", actuals["支出"]);
+   // console.log("實際支出明細：", actuals["支出"]);
     // ========================
     // 計算收入與支出總額
     // ========================
@@ -332,11 +332,11 @@ function renderProgress(data, budgetData) {
 
         totalElement.textContent =
             `${actualTotal.toLocaleString()} / ${budgetTotal.toLocaleString()}`;
-        console.log("type:", type);
-        console.log("actualTotal:", actualTotal);
-        console.log("budgetTotal:", budgetTotal);
-        console.log("totalElement:", totalElement);
-        console.log("顯示結果:", totalElement.textContent);
+        //console.log("type:", type);
+        //console.log("actualTotal:", actualTotal);
+        //console.log("budgetTotal:", budgetTotal);
+        //console.log("totalElement:", totalElement);
+        //console.log("顯示結果:", totalElement.textContent);
 
 
     });
@@ -413,7 +413,26 @@ function renderProgress(data, budgetData) {
 
     console.log("支出畫面：",
         document.getElementById("expense-total").textContent
-);
+    );
+    console.log(
+    "income-total 數量：",
+    document.querySelectorAll("#income-total").length
+    );
+
+    console.log(
+        "expense-total 數量：",
+        document.querySelectorAll("#expense-total").length
+    );
+
+    console.log(
+        "income-total HTML：",
+        document.getElementById("income-total").outerHTML
+    );
+
+    console.log(
+        "expense-total HTML：",
+        document.getElementById("expense-total").outerHTML
+    );
 }
 
 
