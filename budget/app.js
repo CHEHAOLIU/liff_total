@@ -286,7 +286,13 @@ function renderProgress(data, budgetData) {
     // 取得預算與實際金額
     const budgets = budgetData.budgets || {};
     const actuals = data.actuals || {};
+    console.log("budgetData:", budgetData);
+    console.log("budgets:", budgets);
 
+    console.log("data:", data);
+    console.log("actuals:", actuals);
+
+    console.log("categories:", categories);
     // ========================
     // 計算收入與支出總額
     // ========================
