@@ -326,8 +326,8 @@ function renderProgress(data, budgetData) {
 
         const totalElement = document.getElementById(
             type === "收入"
-                ? "income-total"
-                : "expense-total"
+                ? "income-totalv1"
+                : "expense-totalv1"
         );
 
         totalElement.textContent =
@@ -408,11 +408,11 @@ function renderProgress(data, budgetData) {
 
     });
     console.log("收入畫面：",
-        document.getElementById("income-total").textContent
+        document.getElementById("income-totalv1").textContent
     );
 
     console.log("支出畫面：",
-        document.getElementById("expense-total").textContent
+        document.getElementById("expense-totalv1").textContent
     );
     console.log(
     "income-total 數量：",
