@@ -243,25 +243,56 @@
       </select>
 
     </div>
-
+    
     <!-- 收入進度 -->
     <div class="card p-3 mb-3">
 
-      <h5>🟢 收入達成率</h5>
+      <div class="d-flex justify-content-between align-items-center mb-3">
 
-      <div id="income-progress"></div>  
+        <h5 class="mb-0">🟢 收入達成率</h5>
+
+        <div class="text-end">
+          <div class="fw-bold" id="income-total">
+            0 / 0
+          </div>
+
+          <small class="text-muted">
+            實際收入 / 預算收入
+          </small>
+        </div>
+
+      </div>
+
+      <div id="income-progress"></div>
 
     </div>
 
+     
     <!-- 支出進度 -->
     <div class="card p-3 mb-3">
 
-      <h5>🔴 支出使用率</h5>
+      <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <h5 class="mb-0">🔴 支出使用率</h5>
+
+        <div class="text-end">
+          <div class="fw-bold" id="expense-total">
+            0 / 0
+          </div>
+
+          <small class="text-muted">
+            實際支出 / 預算支出
+          </small>
+        </div>
+
+      </div>
 
       <div id="expense-progress"></div>
 
     </div>
-    
+
+
+
     
   </div>
 </div>

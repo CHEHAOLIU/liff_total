@@ -267,9 +267,10 @@ async function switchTab(tab) {
     }
 }
 
-// ========================
-// 顯示預算使用進度
-// ========================
+
+ // ========================
+ // 顯示預算使用進度
+ // ========================
 function renderProgress(data, budgetData) {
 
     const incomeContainer =
@@ -278,21 +279,54 @@ function renderProgress(data, budgetData) {
     const expenseContainer =
         document.getElementById("expense-progress");
 
-    //const monthContainer =
-    //    document.getElementById("progress-month");
-
     // 清空舊資料
     incomeContainer.innerHTML = "";
     expenseContainer.innerHTML = "";
-
-    // 顯示月份
-    //monthContainer.innerText = `統計月份：${data.month}`;
 
     // 取得預算與實際金額
     const budgets = budgetData.budgets || {};
     const actuals = data.actuals || {};
 
-    // 分別處理收入與支出
+    // ========================
+    // 計算收入與支出總額
+    // ========================
+    ["收入", "支出"].forEach(type => {
+
+        let actualTotal = 0;
+        let budgetTotal = 0;
+
+        categories
+            .filter(c => c.type === type)
+            .forEach(c => {
+
+                const category = c.categories;
+
+                const budget = Number(budgets[category]) || 0;
+
+                const actual = Number(
+                    actuals[type]?.[category]
+                ) || 0;
+
+                actualTotal += actual;
+                budgetTotal += budget;
+
+            });
+
+        // 顯示總額
+        const totalElement = document.getElementById(
+            type === "收入"
+                ? "income-total"
+                : "expense-total"
+        );
+
+        totalElement.textContent =
+            `${actualTotal.toLocaleString()} / ${budgetTotal.toLocaleString()}`;
+
+    });
+
+    // ========================
+    // 分別處理收入與支出進度
+    // ========================
     ["收入", "支出"].forEach(type => {
 
         const container = type === "收入"
@@ -310,7 +344,7 @@ function renderProgress(data, budgetData) {
                 const actual = Number(
                     actuals[type]?.[category]
                 ) || 0;
-                
+
                 // 預算與實際金額都是 0，就不顯示
                 if (budget === 0 && actual === 0) {
                     return;
@@ -358,6 +392,7 @@ function renderProgress(data, budgetData) {
     });
 
 }
+
 
 // ========================
 // 載入預算使用狀況
