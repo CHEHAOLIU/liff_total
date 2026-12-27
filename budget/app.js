@@ -312,37 +312,26 @@ function renderProgress(data, budgetData) {
     // ========================
     // 計算收入與支出總額
     // ========================
-    ["收入", "支出"].forEach(type => {
+     ["收入", "支出"].forEach(type => {
 
-        let actualTotal = 0;
-        let budgetTotal = 0;
+    const actualTotal = Object.values(
+        actuals[type] || {}
+    ).reduce((sum, value) => sum + Number(value || 0), 0);
 
-        categories
-            .filter(c => c.type === type)
-            .forEach(c => {
+    const budgetTotal = categories
+        .filter(c => c.type === type)
+        .reduce((sum, c) => {
+            return sum + Number(budgets[c.categories] || 0);
+        }, 0);
 
-                const category = c.categories;
+    const totalElement = document.getElementById(
+        type === "收入"
+            ? "income-total"
+            : "expense-total"
+    );
 
-                const budget = Number(budgets[category]) || 0;
-
-                const actual = Number(
-                    actuals[type]?.[category]
-                ) || 0;
-
-                actualTotal += actual;
-                budgetTotal += budget;
-
-            });
-
-        // 顯示總額
-        const totalElement = document.getElementById(
-            type === "收入"
-                ? "income-total"
-                : "expense-total"
-        );
-
-        totalElement.textContent =
-            `${actualTotal.toLocaleString()} / ${budgetTotal.toLocaleString()}`;
+    totalElement.textContent =
+        `${actualTotal.toLocaleString()} / ${budgetTotal.toLocaleString()}`;
 
     });
 
