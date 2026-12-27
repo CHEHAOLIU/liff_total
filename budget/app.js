@@ -334,7 +334,11 @@ function renderProgress(data, budgetData) {
             `${actualTotal.toLocaleString()} / ${budgetTotal.toLocaleString()}`;
 
     });
-
+    console.log("type:", type);
+    console.log("actualTotal:", actualTotal);
+    console.log("budgetTotal:", budgetTotal);
+    console.log("totalElement:", totalElement);
+    console.log("顯示結果:", totalElement.textContent);
     // ========================
     // 分別處理收入與支出進度
     // ========================
@@ -401,7 +405,13 @@ function renderProgress(data, budgetData) {
             });
 
     });
+    console.log("收入畫面：",
+        document.getElementById("income-total").textContent
+    );
 
+    console.log("支出畫面：",
+        document.getElementById("expense-total").textContent
+);
 }
 
 
