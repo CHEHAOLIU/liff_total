@@ -293,6 +293,22 @@ function renderProgress(data, budgetData) {
     console.log("actuals:", actuals);
 
     console.log("categories:", categories);
+
+    console.log(
+    "收入類別：",
+    categories.filter(c => c.type === "收入").map(c => c.categories)
+    );
+
+    console.log(
+        "支出類別：",
+        categories.filter(c => c.type === "支出").map(c => c.categories)
+    );
+
+    console.log("預算 key：", Object.keys(budgets));
+
+    console.log("實際收入明細：", actuals["收入"]);
+
+    console.log("實際支出明細：", actuals["支出"]);
     // ========================
     // 計算收入與支出總額
     // ========================
