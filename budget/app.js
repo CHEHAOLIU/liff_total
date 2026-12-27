@@ -407,32 +407,32 @@ function renderProgress(data, budgetData) {
             });
 
     });
-    console.log("收入畫面：",
-        document.getElementById("income-totalv1").textContent
-    );
+    //console.log("收入畫面：",
+    //    document.getElementById("income-totalv1").textContent
+    //);
 
-    console.log("支出畫面：",
-        document.getElementById("expense-totalv1").textContent
-    );
-    console.log(
-    "income-total 數量：",
-    document.querySelectorAll("#income-total").length
-    );
+    //console.log("支出畫面：",
+    //    document.getElementById("expense-totalv1").textContent
+    //);
+    //console.log(
+    //"income-total 數量：",
+    //document.querySelectorAll("#income-total").length
+    //);
 
-    console.log(
-        "expense-total 數量：",
-        document.querySelectorAll("#expense-total").length
-    );
+    //console.log(
+    //    "expense-total 數量：",
+    //    document.querySelectorAll("#expense-total").length
+    //);
 
-    console.log(
-        "income-total HTML：",
-        document.getElementById("income-total").outerHTML
-    );
+    //console.log(
+    //    "income-total HTML：",
+    //    document.getElementById("income-total").outerHTML
+    //);
 
-    console.log(
-        "expense-total HTML：",
-        document.getElementById("expense-total").outerHTML
-    );
+    //console.log(
+    //    "expense-total HTML：",
+    //    document.getElementById("expense-total").outerHTML
+    //);
 }
 
 
