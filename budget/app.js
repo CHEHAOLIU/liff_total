@@ -314,24 +314,24 @@ function renderProgress(data, budgetData) {
     // ========================
      ["收入", "支出"].forEach(type => {
 
-    const actualTotal = Object.values(
-        actuals[type] || {}
-    ).reduce((sum, value) => sum + Number(value || 0), 0);
+        const actualTotal = Object.values(
+            actuals[type] || {}
+        ).reduce((sum, value) => sum + Number(value || 0), 0);
 
-    const budgetTotal = categories
-        .filter(c => c.type === type)
-        .reduce((sum, c) => {
-            return sum + Number(budgets[c.categories] || 0);
-        }, 0);
+        const budgetTotal = categories
+            .filter(c => c.type === type)
+            .reduce((sum, c) => {
+                return sum + Number(budgets[c.categories] || 0);
+            }, 0);
 
-    const totalElement = document.getElementById(
-        type === "收入"
-            ? "income-total"
-            : "expense-total"
-    );
+        const totalElement = document.getElementById(
+            type === "收入"
+                ? "income-total"
+                : "expense-total"
+        );
 
-    totalElement.textContent =
-        `${actualTotal.toLocaleString()} / ${budgetTotal.toLocaleString()}`;
+        totalElement.textContent =
+            `${actualTotal.toLocaleString()} / ${budgetTotal.toLocaleString()}`;
 
     });
 
